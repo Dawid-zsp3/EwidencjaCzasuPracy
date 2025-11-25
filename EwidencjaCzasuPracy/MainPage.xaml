@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:EwidencjaCzasuPracy"
+             x:Class="EwidencjaCzasuPracy.MainPage"
+             BackgroundColor="#e3f2fd">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+
+            <Label
+                Text="Ewidencja czasu pracy "
+                FontSize="24"
+                HorizontalOptions="Center"
+                />
+                
+            <Label
+                Text="Czas rozpoczęcia"
+              />
+            <Label
+                x:Name="StartCzasuLabel"
+                Text=""
+                FontAttributes="Bold"/>
+            <Button
+                Text="Zarejestruj wejście"
+                BackgroundColor="#1976D2"
+                TextColor="White"
+                Clicked="StartButton_Click"
+                />
+            <Label 
+                Text="Czas zakończenia"
+                />
+            <Label
+             x:Name="EndCzasuLabel"
+               Text=""
+               FontAttributes="Bold"/>
+            <Button
+                Text="Zarejestruj wyjście"
+                BackgroundColor="#1976D2"
+                TextColor="White"
+                Clicked="EndButton_Click"
+                />
+            <Label 
+                Text="Frekwencja:"
+                />
+            <ProgressBar 
+                x:Name="FrekwencjaBar"
+                Progress="0"
+                HeightRequest="30"
+                />
+            <Label 
+                Text="Zadania dnia" Margin="0, 20 ,0 ,0 "
+                />
+            <CollectionView ItemsSource="{x:Static local:ZadaniaDnia.Lista}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding}"/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
